@@ -16,12 +16,19 @@ public class VehicleController {
     public VehicleController(VehicleService service) {
         this.service = service;
     }
+    @PostMapping 
+    public Vehicle createVehicle(@RequestBody Vehicle vehicle) { 
+        return vehicleRepository.save(vehicle); 
+    }
+
 
     @GetMapping("/year/{year}")
     public ResponseEntity<List<Vehicle>> getVehiclesByYear(@PathVariable int year) {
         List<Vehicle> list = service.getVehiclesByYear(year);
         return ResponseEntity.ok(list);
     }
+
+
 
     @GetMapping("/{serviceId}/type")
     public ResponseEntity<Map<String, String>> getVehicleType(@PathVariable Long serviceId) {
